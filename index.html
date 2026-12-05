@@ -666,11 +666,6 @@ a.acc:hover{border-color:var(--brand)}
 </div>
 
 <!-- ================= TRAINING (not in menu until content is confirmed) ================= -->
-<div class="page" data-p="training" data-t="Training"><section id="training"><div class="wrap">
- <span class="eyebrow">Training</span><h2>Training</h2>
- <img class="banner-img" src="img/drawing-together.webp" alt="An adult and a child drawing together" width="1400" height="788" loading="lazy" decoding="async">
- <div class="ph" style="margin-top:22px"><strong>Replace with confirmed training information.</strong><p style="margin:8px 0 0">We will describe training-related services here once the details are confirmed.</p></div>
-</div></section></div>
 
 <!-- ================= ABOUT ================= -->
 <div class="page" data-p="about" data-t="About Us">
@@ -730,7 +725,6 @@ a.acc:hover{border-color:var(--brand)}
 </div></section></div>
 
 <!-- ================= CAREERS (not in menu until content is confirmed) ================= -->
-<div class="page" data-p="careers" data-t="Careers"><section><div class="wrap"><span class="eyebrow">Careers</span><h2>Careers at 3Lance</h2><img class="banner-img" src="img/interview.webp" alt="A recruiter smiling during an interview" width="1400" height="788" loading="lazy" decoding="async"><div class="ph" style="margin-top:28px"><strong>Replace with confirmed information about working at 3Lance.</strong></div><div class="cta" style="margin-top:24px"><a class="btn" href="#" data-form="careers">Send your CV</a></div></div></section></div>
 
 <div class="page" data-p="privacy" data-t="Privacy Policy"><section><div class="wrap prose" id="L_privacy" style="max-width:880px"></div></section></div>
 <div class="page" data-p="cookies" data-t="Cookie Policy"><section><div class="wrap prose" id="L_cookies" style="max-width:880px"></div></section></div>
@@ -796,15 +790,15 @@ const REVIEWS=[
 const FAQS=[
  ["How do I register with 3Lance?","Press Register as a Candidate, complete the form and upload your CV. A member of our team will then contact you."],
  ["How do I apply for a vacancy?","Open Find a Job, choose a vacancy and press Apply. You can attach your CV in the application form."],
- ["Which documents will I need?","NEEDS CONFIRMATION: list the identity, right-to-work, qualification, DBS and reference requirements."],
+ ["Which documents will I need?","To register, just your details and CV. Before you start a role we will ask for photo ID, proof of your right to work in the UK, an enhanced DBS check (we can help you apply), two references and your qualifications or training certificates."],
  ["Do you only recruit in the UK?","Yes. We recruit for roles in the UK."],
  ["How can organisations request staff?","Press Request Staff and tell us what you need. We will contact you to discuss and confirm your requirements."],
- ["Who can see my CV and details?","NEEDS CONFIRMATION: describe who sees candidate data. See our Privacy Policy."]
+ ["Who can see my CV and details?","Only our admin and HR team can see your CV and details. We share them with a school or employer only when we put you forward for a role. See our Privacy Policy."]
 ];
 /* ===== POLICIES: replace the text between the backticks with your final wording (paste from Word) ===== */
 const LEGAL={
  privacy:["Privacy Policy",`<p><b>Last updated:</b> NEEDS CONFIRMATION</p>
-<h3>Who we are</h3><p>3Lance Recruitment Solutions. NEEDS CONFIRMATION: registered company name, company number, registered address, ICO registration number.</p>
+<h3>Who we are</h3><p>3Lance Recruitment Solutions Ltd, a company registered in England and Wales (company number 13783212). Registered office: 110 Carlton Avenue East, Wembley, England, HA9 8LY. ICO registration number: ZB326532.</p>
 <h3>What information we collect</h3><p>When you apply or register we collect your name, email, phone number, location, CV, experience, qualifications, availability and right-to-work information. Organisations that contact us provide business contact details and staffing requirements.</p>
 <h3>Why we use it and our lawful basis</h3><p>NEEDS CONFIRMATION: state the lawful basis for each use (for example, taking steps to provide recruitment services, legitimate interests, consent).</p>
 <h3>Who we share it with</h3><p>We may share candidate details with prospective employers where relevant. We use service providers to run our business, including Tally (forms), Microsoft 365 (email and document storage), Cloudflare (website hosting) and Google Sheets (vacancy listings only). NEEDS CONFIRMATION: complete and verify this list.</p>
@@ -932,7 +926,7 @@ const CLIENTS=[
  {name:"Hillingdon Council",type:"Local authority",logo:""}
 ];
 /* ===== COMPANY DETAILS: UK companies must show these on their website. Fill in and they appear in the footer. ===== */
-const COMPANY={registeredName:"",companyNumber:"",registeredOffice:""};
+const COMPANY={registeredName:"3Lance Recruitment Solutions Ltd",companyNumber:"13783212",registeredOffice:"110 Carlton Avenue East, Wembley, England, HA9 8LY"};
 /* Preview only: shows clearly marked template testimonial cards while REVIEWS is empty. Keep false on the live site. */
 const SHOW_REVIEW_TEMPLATES=/*TPL*/false;
 const initials=n=>n.replace(/^The\s+/i,"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
