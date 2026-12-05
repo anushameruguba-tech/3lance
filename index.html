@@ -395,6 +395,11 @@ a.acc:hover{border-color:var(--brand)}
  <ul class="chips"><li>Teachers (primary and secondary)</li><li>Early career teachers</li><li>Teaching assistants and HLTAs</li><li>Learning support assistants</li><li>One-to-one SEND support</li><li>SEND teachers and SENCOs</li><li>Cover supervisors</li><li>Behaviour and pastoral staff</li><li>Nursery practitioners</li><li>Playworkers</li></ul>
 </div></section>
 
+<section id="homeJobs" hidden><div class="wrap">
+ <div class="split-head"><div class="head"><span class="eyebrow">Latest jobs</span><h2>Current vacancies</h2></div><a class="tlink" href="#jobs">All jobs →</a></div>
+ <div id="homeList"></div>
+</div></section>
+
 <section class="soft"><div class="wrap">
  <div class="head"><span class="eyebrow">Why 3Lance</span><h2>Why headteachers choose us</h2></div>
  <div class="grid g4">
@@ -529,7 +534,7 @@ a.acc:hover{border-color:var(--brand)}
   <p>Whether you need cover tomorrow, a one-to-one for a pupil with an EHCP or a permanent teacher, you get one consultant who knows your school.</p>
   <div class="cta" style="margin-top:26px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="tel:+447450644541">Call 07450 644 541</a></div>
  </div>
- <figure class="photo"><img src="img/small-table-session.webp" alt="A support worker cheering on a boy working at a small table" width="1400" height="933" loading="lazy" decoding="async"></figure>
+ <figure class="photo"><img src="img/alphabet-book.webp" alt="A teacher helping a girl with an alphabet activity book" width="933" height="1400" loading="lazy" decoding="async"></figure>
 </div></section>
 <section><div class="wrap">
  <div class="head"><span class="eyebrow">Why use 3Lance</span><h2>What you get from us</h2></div>
@@ -787,7 +792,11 @@ const FAQS=[
  ["How do I apply for a vacancy?","Open Find a Job, choose a vacancy and press Apply. You can attach your CV in the application form."],
  ["Which documents will I need?","To register, just your details and CV. Before you start a role we will ask for photo ID, proof of your right to work in the UK, an enhanced DBS check (we can help you apply), two references and your qualifications or training certificates."],
  ["Do you only recruit in the UK?","Yes. We recruit for roles in the UK."],
- ["How can organisations request staff?","Press Request Staff and tell us what you need. We will contact you to discuss and confirm your requirements."],
+ ["How can schools request staff?","Press Request Staff and tell us who you need, or call 07450 644 541. We reply the same working day."],
+ ["Do you supply mainstream schools as well as SEND?","Yes. We recruit for primary and secondary schools, academies, independent schools, special schools, alternative provision and nurseries."],
+ ["What checks do your staff have?","Every candidate has an interview, identity and right to work checks, an enhanced DBS with the children’s barred list, two references, and qualification and employment history checks. Teachers also have prohibition checks. We confirm in writing that checks are complete before day one."],
+ ["Can we meet candidates before they start?","Yes. For long-term and permanent roles you can review profiles and meet candidates before you decide."],
+ ["How do your fees work?","We agree rates with you up front, before any placement starts, with no hidden charges. Call us for a quote."],
  ["Who can see my CV and details?","Only our admin and HR team can see your CV and details. We share them with a school or employer only when we put you forward for a role. See our Privacy Policy."]
 ];
 /* ===== POLICIES: replace the text between the backticks with your final wording (paste from Word) ===== */
@@ -834,7 +843,9 @@ function render(){
  if(!r.length){$("#list").innerHTML=`<div class="empty"><h3>${open.length?"No vacancies match your search":"No vacancies at the moment"}</h3><p>Register with us and we will contact you about suitable future opportunities.</p><a class="btn" href="#" data-form="reg">Register as a Candidate</a></div>`;return}
  $("#list").innerHTML=r.map(j=>`<article class="job"><div><h3><a href="#job/${esc(j.id)}" style="text-decoration:none">${esc(j.title)}</a></h3><div class="meta"><span>📍 ${esc(j.location)}</span><span>${esc(j.type)}</span><span>${esc(j.sector)}</span>${j.rate?`<span>${esc(j.rate)}</span>`:""}${j.closing?`<span>Closes ${esc(j.closing)}</span>`:""}</div><p>${esc(j.desc)}</p></div>
  <div class="acts"><a class="btn line" style="color:var(--ink)" href="#job/${esc(j.id)}">Details</a><button class="btn" data-apply="${esc(j.id)}">Apply</button></div></article>`).join("");
+ homeJobs();
 }
+function homeJobs(){const hj=$("#homeJobs");if(!hj)return;const top=open.filter(j=>!j.sample).slice(0,3);hj.hidden=!top.length;$("#homeList").innerHTML=top.map(j=>`<article class="job"><div><h3><a href="#job/${esc(j.id)}" style="text-decoration:none">${esc(j.title)}</a></h3><div class="meta"><span>📍 ${esc(j.location)}</span><span>${esc(j.type)}</span>${j.rate?`<span>${esc(j.rate)}</span>`:""}</div></div><div class="acts"><button class="btn" data-apply="${esc(j.id)}">Apply</button></div></article>`).join("")}
 $("#sf").addEventListener("submit",e=>{e.preventDefault();render()});
 $("#clearSearch").onclick=()=>{$("#q").value="";$("#loc").value="";$("#typ").value="";render();$("#q").focus()};
 render();
