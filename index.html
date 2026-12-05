@@ -719,7 +719,6 @@ a.acc:hover{border-color:var(--brand)}
 <!-- ================= FAQ ================= -->
 <div class="page" data-p="faq" data-t="FAQ"><section><div class="wrap" style="max-width:880px">
  <span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2>
- <p class="banner">Draft answers. Items marked NEEDS CONFIRMATION must be completed before launch.</p>
  <div class="faq" id="faqList" style="margin-top:28px"></div>
  <p style="margin-top:24px">Still have a question? <a href="#contact"><b>Contact us</b></a>.</p>
 </div></section></div>
@@ -777,11 +776,7 @@ const EMAIL="alia@3-lance.co.uk";
 const SHEET_CSV="";/* paste your Google Sheet "Publish to web" CSV link here */
 const TALLY={apply:"https://tally.so/r/4axgjA",reg:"https://tally.so/r/4axgjA",staff:"https://tally.so/r/o9M4OO",review:"",refer:"",careers:"",cv:"https://tally.so/r/4axgjA"};
 /* ===== VACANCIES: status "Open" shows; anything else hides. Set sample:false on real jobs. ===== */
-let JOBS=[
- {id:"3L-001",title:"Support Worker (Example)",location:"Greater Manchester",type:"Temporary",sector:"Social care",rate:"",desc:"Example listing. Replace with a real vacancy.",resp:["Support people with daily living","Keep accurate records"],req:["Relevant experience","Enhanced DBS (or willing to obtain)"],benefits:[],closing:"",status:"Open",sample:true},
- {id:"3L-002",title:"Registered Mental Health Nurse (Example)",location:"London",type:"Fixed-term",sector:"Mental health",rate:"",desc:"Example listing. Replace with a real vacancy.",resp:["Deliver ward-based care"],req:["Valid NMC registration"],benefits:[],closing:"",status:"Open",sample:true},
- {id:"3L-003",title:"SEN Teaching Assistant (Example)",location:"Leeds",type:"Permanent",sector:"Education and SEN",rate:"",desc:"Example listing. Replace with a real vacancy.",resp:["Support pupils with SEN in class"],req:["Experience in an education setting"],benefits:[],closing:"",status:"Open",sample:true}
-];
+let JOBS=[];
 /* ===== REVIEWS: add approved reviews here. type is "Client" or "Candidate", rating 1-5. ===== */
 const REVIEWS=[
  // {name:"Jane Smith",role:"Care Home Manager",type:"Client",rating:5,text:"Paste the approved review here."},
@@ -797,23 +792,23 @@ const FAQS=[
 ];
 /* ===== POLICIES: replace the text between the backticks with your final wording (paste from Word) ===== */
 const LEGAL={
- privacy:["Privacy Policy",`<p><b>Last updated:</b> NEEDS CONFIRMATION</p>
+ privacy:["Privacy Policy",`<p><b>Last updated:</b> 5 December 2026</p>
 <h3>Who we are</h3><p>3Lance Recruitment Solutions Ltd, a company registered in England and Wales (company number 13783212). Registered office: 110 Carlton Avenue East, Wembley, England, HA9 8LY. ICO registration number: ZB326532.</p>
 <h3>What information we collect</h3><p>When you apply or register we collect your name, email, phone number, location, CV, experience, qualifications, availability and right-to-work information. Organisations that contact us provide business contact details and staffing requirements.</p>
-<h3>Why we use it and our lawful basis</h3><p>NEEDS CONFIRMATION: state the lawful basis for each use (for example, taking steps to provide recruitment services, legitimate interests, consent).</p>
-<h3>Who we share it with</h3><p>We may share candidate details with prospective employers where relevant. We use service providers to run our business, including Tally (forms), Microsoft 365 (email and document storage), Cloudflare (website hosting) and Google Sheets (vacancy listings only). NEEDS CONFIRMATION: complete and verify this list.</p>
-<h3>How long we keep it</h3><p>NEEDS CONFIRMATION: state retention periods.</p>
+<h3>Why we use it and our lawful basis</h3><p>We use candidate information to find you suitable work and to complete pre-employment checks. Our lawful bases are taking steps at your request to provide recruitment services, our legitimate interests in running a recruitment business, and legal obligations (for example right-to-work and safer recruitment checks). We use client contact details to respond to staffing requests and manage our services, based on our legitimate interests.</p>
+<h3>Who we share it with</h3><p>We may share candidate details with prospective employers where relevant. We use service providers to run our business, including Tally (forms), Microsoft 365 (email and document storage), Cloudflare (website hosting) and Google Sheets (vacancy listings only).</p>
+<h3>How long we keep it</h3><p>If you register but are not placed, we keep your details for 12 months from our last contact, then delete them. If we place you in a role, we keep your records for 6 years after the placement ends, to meet legal and regulatory requirements.</p>
 <h3>Your rights</h3><p>You may ask to access, correct or delete your information, or object to its use. Contact us at ${EMAIL}. You may also complain to the Information Commissioner's Office.</p>`],
- cookies:["Cookie Policy",`<p><b>Last updated:</b> NEEDS CONFIRMATION</p>
+ cookies:["Cookie Policy",`<p><b>Last updated:</b> 5 December 2026</p>
 <h3>What cookies are</h3><p>Cookies are small files stored on your device when you visit a website.</p>
-<h3>How we use them</h3><p>This website is designed to use only essential technologies needed for it to work. We do not currently use analytics or advertising cookies. NEEDS CONFIRMATION: update this page and add a consent banner if analytics or other non-essential cookies are added. Third-party forms (Tally) may set their own cookies.</p>
+<h3>How we use them</h3><p>This website is designed to use only essential technologies needed for it to work. We do not use analytics or advertising cookies. If we add any in future, we will update this page and ask for your consent first. Our forms are provided by Tally, which may set its own cookies.</p>
 <h3>Managing cookies</h3><p>You can delete or block cookies in your browser settings.</p>`],
- terms:["Website Terms and Conditions",`<p><b>Last updated:</b> NEEDS CONFIRMATION</p>
+ terms:["Website Terms and Conditions",`<p><b>Last updated:</b> 5 December 2026</p>
 <h3>Using this website</h3><p>By using this website you agree to these terms. Information on this site is for general guidance only.</p>
 <h3>Vacancies</h3><p>Vacancies may change or close at any time and do not guarantee employment or placement.</p>
 <h3>Applications</h3><p>By submitting an application you confirm the information you provide is accurate.</p>
-<h3>Liability</h3><p>NEEDS CONFIRMATION: add limitation of liability wording.</p>
-<h3>Governing law</h3><p>NEEDS CONFIRMATION: for example, the laws of England and Wales.</p>
+<h3>Liability</h3><p>We take care to keep this website accurate, but we cannot guarantee it is always complete or up to date. To the extent permitted by law, we are not liable for any loss arising from use of this website. Nothing in these terms limits liability that cannot be limited by law.</p>
+<h3>Governing law</h3><p>These terms are governed by the laws of England and Wales.</p>
 <h3>Contact</h3><p>${EMAIL}</p>`]
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -856,7 +851,7 @@ const ph=t=>`<div class="ph"><strong>Replace with approved testimonial</strong><
 const revs=n=>REVIEWS.length?REVIEWS.slice(0,n).map(rc).join(""):ph("Client review")+ph("Candidate review")+ph("Client review");
 $("#revHome").innerHTML=revs(3);document.querySelectorAll("[data-if-reviews]").forEach(e=>e.hidden=!REVIEWS.length);$("#revAll").innerHTML=REVIEWS.length?REVIEWS.map(rc).join(""):revs(3);
 $("#faqList").innerHTML=FAQS.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-Object.keys(LEGAL).forEach(k=>{$("#L_"+k).innerHTML=`<h2>${LEGAL[k][0]}</h2><p class="banner">Draft for review. Not legal advice. Complete every item marked NEEDS CONFIRMATION before publishing.</p>${LEGAL[k][1]}`});
+Object.keys(LEGAL).forEach(k=>{$("#L_"+k).innerHTML=`<h2>${LEGAL[k][0]}</h2>${LEGAL[k][1]}`});
 /* forms */
 const dlg=$("#dlg"),af=$("#af");
 const inp=(n,l,o={})=>`<label>${l}${o.req?" *":""}<${o.area?"textarea rows=3":"input type="+(o.t||"text")} name="${n}" ${o.req?"required":""} ${o.ac?`autocomplete="${o.ac}"`:""}>${o.area?"</textarea>":""}</label>`;
