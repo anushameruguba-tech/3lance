@@ -783,12 +783,15 @@ a.acc:hover{border-color:var(--brand)}
 const EMAIL="alia@3-lance.co.uk";
 /* ===== TALLY LINKS: paste each Tally form link between the quotes. While empty, the form opens an email instead. ===== */
 const SHEET_CSV="https://docs.google.com/spreadsheets/d/1liRj1ANVi7_0-G6bNh4EOWHgfqqmWt7y7A2qqF2bdRA/gviz/tq?tqx=out:csv&headers=1";/* paste your Google Sheet "Publish to web" CSV link here */
-const TALLY={apply:"https://tally.so/r/4axgjA",reg:"https://tally.so/r/4axgjA",staff:"https://tally.so/r/o9M4OO",review:"https://tally.so/r/zEDaoE",refer:"https://tally.so/r/5X1yDb",alerts:"https://tally.so/r/dbx51N",careers:"",cv:"https://tally.so/r/4axgjA"};
+const TALLY={apply:"https://tally.so/r/4axgjA",reg:"https://tally.so/r/4axgjA",staff:"https://tally.so/r/o9M4OO",review:"https://tally.so/r/zEDaoE?Show=Check&Source=Website",refer:"https://tally.so/r/5X1yDb",alerts:"https://tally.so/r/dbx51N",careers:"",cv:"https://tally.so/r/4axgjA"};
 /* ===== VACANCIES: status "Open" shows; anything else hides. Set sample:false on real jobs. ===== */
 let JOBS=[];
 /* ===== REVIEWS: add approved reviews here. type is "Client" or "Candidate", rating 1-5. ===== */
-/* REVIEWS SHEET: approved reviews (and selected Google reviews) live in the "3Lance Reviews" Google Sheet. Only rows with Show = Yes appear. */
+/* REVIEWS SHEETS: reviews only appear when the Show column says Yes. "Check" (or blank) = waiting for a 3Lance person to approve. "No" = never show.
+   1) "3Lance Reviews" sheet: for Google reviews you add by hand.
+   2) Tally review responses sheet: paste its link in REVIEWS_TALLY_CSV once connected. */
 const REVIEWS_CSV="https://docs.google.com/spreadsheets/d/16SgufwY5j2K82KdpWa0vua3I8RUlCDD0O0EEJqylBnQ/gviz/tq?tqx=out:csv&headers=1";
+const REVIEWS_TALLY_CSV="";
 /* Paste your Google Business Profile reviews link here once it exists, e.g. https://g.page/r/XXXX */
 const GOOGLE_REVIEWS_URL="";
 const REVIEWS=[
@@ -953,9 +956,11 @@ function renderTesti(){const tpl=t=>`<div class="rev tpl"><span class="tpl-tag">
  const c=col("Client"),d=col("Candidate");$("#tClients").innerHTML=c;$("#tCands").innerHTML=d;
  $("#tClientsWrap").hidden=!c;$("#tCandsWrap").hidden=!d;$("#tInvite").hidden=!!(c||d);$(".testi").hidden=!(c||d)}
 renderTesti();
-(async()=>{if(!REVIEWS_CSV)return;try{const res=await fetch(REVIEWS_CSV);if(!res.ok)return;const rows=csv(await res.text());const h=rows.shift().map(x=>x.trim().toLowerCase());const g=(r,n)=>(r[h.indexOf(n)]||"").trim();
- rows.filter(r=>/^y/i.test(g(r,"show"))&&g(r,"review")).forEach(r=>{const t=/cand/i.test(g(r,"type"))?"Candidate":"Client";REVIEWS.push({name:g(r,"name"),role:g(r,"role"),type:t,rating:Math.max(1,Math.min(5,parseInt(g(r,"rating"))||5)),text:g(r,"review"),google:/google/i.test(g(r,"source"))})});
- renderRevAll();renderTesti()}catch(e){}})();
+(async()=>{let added=0;for(const u of [REVIEWS_CSV,REVIEWS_TALLY_CSV]){if(!u)continue;try{const res=await fetch(u);if(!res.ok)continue;const rows=csv(await res.text());const h=rows.shift().map(x=>x.trim().toLowerCase());
+ const col=(...ks)=>{for(const k of ks){const i=h.findIndex(x=>x===k);if(i>=0)return i}for(const k of ks){const i=h.findIndex(x=>x.includes(k));if(i>=0)return i}return -1};
+ const C={name:col("name","your name"),role:col("role","job title"),type:col("type","you are a"),rating:col("rating"),text:col("review","your review"),src:col("source"),show:col("show")};const g=(r,k)=>C[k]<0?"":(r[C[k]]||"").trim();
+ rows.filter(r=>/^yes$/i.test(g(r,"show"))&&g(r,"text")).forEach(r=>{REVIEWS.push({name:g(r,"name"),role:g(r,"role"),type:/cand/i.test(g(r,"type"))?"Candidate":"Client",rating:Math.max(1,Math.min(5,parseInt(g(r,"rating"))||5)),text:g(r,"text"),google:/google/i.test(g(r,"src"))});added++})}catch(e){}}
+ if(added){renderRevAll();renderTesti()}})();
 
 /* ===== ACCREDITATIONS: add each new accreditation as one line.
    name = short name, full = one-line description, logo = image file in the img folder ("" shows the short name instead), url = official website ("" for no link). ===== */
