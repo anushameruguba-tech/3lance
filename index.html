@@ -29,7 +29,7 @@
  --btn:#0B7A77;--btn-fg:#FFFFFF;--btn-hover:#09625F;
  --deep:#06363A;         /* dark sections: video band, footer */
  --bg:#FFFFFF;--card:#FFFFFF;--tint:#EEF8F7;--soft:#F7FBFB;
- --ink:#0D2B2E;--text:#47595C;--muted:#6A7D7F;--line:#DCE8E8;
+ --ink:#0D2B2E;--text:#47595C;--muted:#566A6C;--line:#DCE8E8;
  --stripe:linear-gradient(90deg,#C5C920 0 25%,#E86810 25% 50%,#E83838 50% 75%,#10B0AC 75%);
  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
  --r:20px;--r-lg:28px;
@@ -348,6 +348,15 @@ a.acc:hover{border-color:var(--brand)}
 .page{display:none}.page.on{display:block}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header,footer,.floatcv,.guide .cta,dialog{display:none!important}.page:not(.on){display:none!important}}
+.process{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.process li{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:56px 18px 20px}
+.process li::before{content:counter(p);position:absolute;top:16px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.process b{display:block;color:var(--ink);margin-bottom:6px}.process span{color:var(--muted);font-size:.95rem}
+@media(max-width:1000px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.process{grid-template-columns:1fr}}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid.g3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,22 +367,22 @@ a.acc:hover{border-color:var(--brand)}
  <button id="menuBtn" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span>Menu</span></button>
  <nav id="nav" aria-label="Main">
   <div class="links">
-   <a class="mo" href="#home">Home</a><a href="#svc-education">Education</a><a href="#clients">Clients</a><a href="#candidates">Candidates</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews" data-if-reviews hidden>Reviews</a><a href="#guides">Guides</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+   <a class="mo" href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#clients">Employers</a><a href="#candidates">Candidates</a><a href="#jobs">Jobs</a><a href="#safeguarding">Safeguarding</a><a href="#contact">Contact Us</a>
   </div>
-  <div class="acts"><a class="btn sm" href="#" data-form="staff">Request Staff</a><a class="btn sm line" href="#jobs">Find a Job</a><a class="btn sm line mo" href="#" data-form="cv">Upload CV</a></div>
+  <div class="acts"><a class="btn sm" href="#" data-form="staff">Request Staff</a><a class="btn sm line mo" href="#" data-form="reg">Register</a></div>
  </nav>
 </div><i class="stripe" aria-hidden="true"></i></header>
 
 <main id="top">
 <!-- ================= HOME ================= -->
-<div class="page" data-p="home" data-t="Education Recruitment Agency for Schools and Nurseries">
+<div class="page" data-p="home" data-t="Education and SEND Recruitment Agency">
 <section class="hero"><div class="wrap hero-grid">
  <div>
   <p class="tagline" aria-label="People. Purpose. Possibilities."><span style="--c:#E83838">People</span><span style="--c:#E86810">Purpose</span><span style="--c:#10B0AC">Possibilities</span></p>
-  <h1>Education recruitment for schools, academies and nurseries.</h1>
-  <p class="lead">We recruit teachers, teaching assistants, learning support assistants and other education professionals. SEND is our specialism.</p>
-  <div class="cta"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#jobs">Find a Job</a></div>
-  <ul class="facts"><li>REC member</li><li>Safer recruitment, every time</li><li>Supply, fixed-term and permanent</li><li>SEND specialists</li></ul>
+  <h1>Recruitment that makes a difference.</h1>
+  <p class="lead">We connect schools, education providers and organisations with skilled, reliable professionals, with a specialist focus on SEND and education recruitment.</p>
+  <div class="cta"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#jobs">Find Opportunities</a></div>
+  <ul class="facts"><li>REC member</li><li>Safer recruitment</li><li>Supply, fixed-term and permanent</li><li>SEND specialists</li></ul>
  </div>
  <figure class="hero-media">
   <video class="lv" muted loop playsinline preload="metadata" poster="vid/hero-homework.jpg" aria-label="A teaching assistant helping a pupil with his writing"><source src="vid/hero-homework.mp4" type="video/mp4"></video>
@@ -382,20 +391,18 @@ a.acc:hover{border-color:var(--brand)}
 </div></section>
 <div class="workwith"><div class="wrap"><b>We work with</b><ul><li>Primary and secondary schools</li><li>Academies and trusts</li><li>Special schools</li><li>Nurseries</li><li>Local authorities</li></ul></div></div>
 
-<section><div class="wrap">
- <div class="split-head"><div class="head"><span class="eyebrow">Education recruitment</span><h2>Staff for every kind of school</h2><p class="intro">From early years to secondary, mainstream to specialist.</p></div><a class="tlink" href="#svc-education">Settings and roles →</a></div>
- <div class="grid g4">
-  <a class="card pic" href="#svc-education"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book in a school library" width="935" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Mainstream schools</h3><p>Primary, secondary, academies and independent schools.</p><span class="tlink">View service →</span></div></a>
-  <a class="card pic" href="#svc-education"><img src="img/counting-fingers.webp" alt="A teacher counting on her fingers with a young boy" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>SEND &amp; special schools</h3><p>Our specialism: special schools, SEN units and one-to-one support.</p><span class="tlink">View service →</span></div></a>
-  <a class="card pic" href="#svc-education"><img src="img/homework-help.webp" alt="A teaching assistant helping a pupil with his exercise book" width="933" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Alternative provision</h3><p>Resilient staff for PRUs and alternative settings.</p><span class="tlink">View service →</span></div></a>
-  <a class="card pic" href="#svc-early-years"><img src="img/painting-laughing.webp" alt="A nursery practitioner and a laughing child painting at a table" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>Nursery &amp; early years</h3><p>Nursery practitioners, early years staff and playworkers.</p><span class="tlink">View service →</span></div></a>
- </div>
- <p class="small" style="margin-top:20px">We also supply staff to <a href="#svc-healthcare">healthcare</a> and <a href="#svc-social-care">social care</a> settings.</p>
+
+<section><div class="wrap split" style="align-items:center">
+ <div><span class="eyebrow">Who we are</span><h2>Your specialist recruitment partner</h2>
+ <p class="intro">3Lance Recruitment Solutions connects organisations with talented professionals.</p>
+ <p>We take time to understand each organisation’s needs, and build our service around quality, reliability and long-term relationships.</p>
+ <a class="tlink" href="#about">Read more about us →</a></div>
+ <figure class="photo"><img src="img/small-table-session.webp" alt="A support worker cheering on a boy working at a small table" width="1400" height="933" loading="lazy" decoding="async"></figure>
 </div></section>
 
-<section><div class="wrap">
- <div class="head"><span class="eyebrow">Who we recruit</span><h2>The people your school needs</h2></div>
- <ul class="chips"><li>Teachers (primary and secondary)</li><li>Early career teachers</li><li>Teaching assistants and HLTAs</li><li>Learning support assistants</li><li>One-to-one SEND support</li><li>SEND teachers and SENCOs</li><li>Cover supervisors</li><li>Behaviour and pastoral staff</li><li>Nursery practitioners</li><li>Playworkers</li></ul>
+<section class="soft"><div class="wrap">
+ <div class="split-head"><div class="head"><span class="eyebrow">Our specialisms</span><h2>Recruitment for education and SEND</h2></div><a class="tlink" href="#services">All services →</a></div>
+ <div class="grid g3"><a class="card pic" href="#svc-send"><img src="img/counting-fingers.webp" alt="A teacher counting on her fingers with a young boy" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>SEND Recruitment</h3><p>Specialist staff for special schools, SEN units and one-to-one support.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-education"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book in a school library" width="935" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Education Recruitment</h3><p>Teachers and support staff from early years to secondary.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-education"><img src="img/beads-craft.webp" alt="A teaching assistant and a girl doing a bead craft" width="933" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Mainstream Schools</h3><p>Primary, secondary, academies and independent schools.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-early-years"><img src="img/painting-laughing.webp" alt="A nursery practitioner and a laughing child painting at a table" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>Early Years and Nurseries</h3><p>Nursery practitioners, early years educators and playworkers.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-temporary"><img src="img/homework-help.webp" alt="A teaching assistant helping a pupil with his exercise book" width="933" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Temporary Staffing</h3><p>Day-to-day supply and long-term cover when you need it.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-permanent"><img src="img/interview.webp" alt="A recruiter smiling during an interview with a candidate" width="1400" height="788" loading="lazy" decoding="async"><div class="body"><h3>Permanent Recruitment</h3><p>Finding and shortlisting the right people for permanent posts.</p><span class="tlink">Learn more →</span></div></a></div>
 </div></section>
 
 <section id="homeJobs" hidden><div class="wrap">
@@ -403,50 +410,35 @@ a.acc:hover{border-color:var(--brand)}
  <div id="homeList"></div>
 </div></section>
 
-<section class="soft"><div class="wrap">
- <div class="head"><span class="eyebrow">Why 3Lance</span><h2>Why headteachers choose us</h2></div>
- <div class="grid g4">
-  <div class="card"><h3>The right fit</h3><p>Matched to your pupils and your school, not just whoever is free.</p></div>
-  <div class="card"><h3>Safeguarding first</h3><p>Full safer recruitment checks before anyone starts.</p></div>
-  <div class="card"><h3>SEND expertise</h3><p>Staff who understand EHCPs, one-to-one support and inclusion.</p></div>
-  <div class="card"><h3>One named contact</h3><p>One consultant who knows your school and picks up the phone.</p></div>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">Why choose 3Lance?</span><h2>What makes us different</h2></div>
+ <div class="grid g3">
+  <div class="card"><h3>Specialist recruitment knowledge</h3><p>Our roots are in SEND, so we understand the roles and the settings.</p></div>
+  <div class="card"><h3>Safeguarding-focused processes</h3><p>Safer recruitment practice built into every step.</p></div>
+  <div class="card"><h3>Quality candidate screening</h3><p>We interview candidates and check what each role requires.</p></div>
+  <div class="card"><h3>Responsive recruitment support</h3><p>A named consultant who knows your organisation.</p></div>
+  <div class="card"><h3>Flexible staffing solutions</h3><p>Day-to-day, long-term and permanent staff.</p></div>
+  <div class="card"><h3>Relationship-led service</h3><p>We follow up after every placement.</p></div>
  </div>
 </div></section>
 
-<section class="tint" id="standards"><div class="wrap">
- <div class="head"><span class="eyebrow">Safeguarding and compliance</span><h2>Every candidate checked before they start</h2><p class="intro">We follow safer recruitment practice in line with <i>Keeping children safe in education</i>.</p></div>
- <div class="checks">
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 13h3M6.5 15.5c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8"/></svg></span><h3>Identity and right to work</h3><p>Original documents checked to confirm identity and the right to work in the UK.</p></div>
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Enhanced DBS</h3><p>Enhanced DBS with the children’s barred list for anyone working with children.</p></div>
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></span><h3>Qualifications</h3><p>Qualifications checked, including QTS for teachers and early years qualifications for nursery staff.</p></div>
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 16h6"/></svg></span><h3>References and work history</h3><p>Employment history reviewed and references taken, with any gaps explored.</p></div>
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v9H8l-4 3z"/><path d="M16 9h4v9l-3-2.5h-6V14"/></svg></span><h3>Interview and suitability</h3><p>Every candidate is interviewed so we understand their skills, experience and the settings they suit.</p></div>
-  <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Matched to your setting</h3><p>We recommend people for the needs of your service, not simply the first available name.</p></div>
- </div>
- <p class="small">We confirm to you in writing that checks are complete before day one. Health and social care roles follow NHS employment check standards.</p>
-</div></section><section class="how"><div class="wrap">
- <div class="head"><span class="eyebrow">How it works</span><h2>Simple steps, whichever side you’re on</h2></div>
- <div class="grid g2">
-  
-  <div class="card pic"><img src="img/modelling-clay.webp" alt="An early years practitioner working one-to-one with a girl using modelling clay" width="1400" height="935" loading="lazy" decoding="async"><div class="body"><h3>For schools</h3><ol class="steps"><li><b>Tell us who you need.</b> The role, start date and your pupils’ needs.</li><li><b>Meet your shortlist.</b> Fully checked, well-matched candidates.</li><li><b>We stay in touch.</b> We check in as they settle.</li></ol></div></div>
-  <div class="card pic"><img src="img/interview.webp" alt="A recruiter smiling during an interview with a candidate" width="1400" height="788" loading="lazy" decoding="async"><div class="body"><h3>For candidates</h3><ol class="steps"><li><b>Register or apply.</b> Find a vacancy or register your interest with your CV.</li><li><b>Speak to our team.</b> We learn about your experience and goals.</li><li><b>Registration and compliance.</b> We guide you through the checks needed for each role.</li><li><b>Get matched.</b> We put you forward for suitable roles.</li></ol></div></div>
- </div>
-</div></section>
-
-<section class="vband"><video class="lv" muted loop playsinline preload="metadata" poster="vid/blocks.jpg" aria-hidden="true"><source src="vid/blocks.mp4" type="video/mp4"></video><div class="wrap">
- <span class="eyebrow">Recruitment you can rely on</span>
- <p class="vq">Placing the right people in the right roles, even at short notice.</p>
- <div class="cta"><a class="btn light" href="#" data-form="staff">Request Staff</a><a class="btn ghost" href="#about">About 3Lance</a></div>
+<section class="tint" id="standards"><div class="wrap split" style="align-items:start">
+ <div><span class="eyebrow">Safeguarding and compliance</span><h2>Safeguarding and compliance are at the heart of our recruitment process</h2>
+ <p class="intro">We follow safer recruitment practice in line with <i>Keeping children safe in education</i>.</p>
+ <p class="small" style="margin-top:18px">The checks we complete depend on the role and the legal requirements that apply to it. Not every check applies to every role.</p>
+ <div class="cta" style="margin-top:22px"><a class="btn" href="#safeguarding">Our compliance standards</a></div></div>
+ <div class="card"><ul class="ticks one" style="margin-top:16px"><li><span><b>Identity verification</b> from original documents</span></li><li><span><b>Right to work</b> in the UK, in line with Home Office rules</span></li><li><span><b>Enhanced DBS and barred list checks,</b> where the role requires them</span></li><li><span><b>Employment history and references,</b> with gaps explored</span></li><li><span><b>Qualification verification,</b> such as QTS or early years qualifications</span></li><li><span><b>Teacher prohibition checks,</b> for teaching roles</span></li><li><span><b>Safeguarding and suitability</b> assessed at interview</span></li></ul></div>
 </div></section>
 
 <section><div class="wrap">
- <div class="head"><span class="eyebrow">Where our people work</span><h2>Making a difference in every setting</h2></div>
- <div class="gallery">
-  <figure><img src="img/story-time.webp" alt="A practitioner reading a picture book to young children" width="935" height="1400" loading="lazy" decoding="async"><figcaption>Early years</figcaption></figure>
-  <figure><img src="img/small-table-session.webp" alt="A support worker cheering on a boy working at a small table" width="1400" height="933" loading="lazy" decoding="async"><figcaption>SEN support</figcaption></figure>
-  <figure><img src="img/beads-craft.webp" alt="A teaching assistant and a girl doing a bead craft" width="933" height="1400" loading="lazy" decoding="async"><figcaption>Primary</figcaption></figure>
-  <figure><img src="img/alphabet-worksheet.webp" alt="A pupil working on an alphabet worksheet with support" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Learning support</figcaption></figure>
- </div>
+ <div class="head"><span class="eyebrow">Our recruitment process</span><h2>How we work with you</h2></div>
+ <ol class="process"><li><b>Understand your requirements</b><span>The role, setting, start date and your pupils’ needs.</span></li><li><b>Source suitable candidates</b><span>From our network and targeted searches.</span></li><li><b>Screen and verify</b><span>Interviews and the checks the role requires.</span></li><li><b>Match and present</b><span>Profiles of well-matched candidates for you to choose from.</span></li><li><b>Placement and ongoing support</b><span>We stay in touch after they start.</span></li></ol>
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="head"><span class="eyebrow">Organisations we support</span><h2>Who we work with</h2></div>
+ <ul class="chips"><li>Schools and academies</li><li>Multi-academy trusts</li><li>SEND schools and providers</li><li>Nurseries and early years providers</li><li>Local authorities</li></ul>
 </div></section>
 
 <section class="tint" id="testimonials"><div class="wrap">
@@ -460,24 +452,52 @@ a.acc:hover{border-color:var(--brand)}
 </div></section>
 
 <section id="trusted"><div class="wrap">
- <div class="head"><span class="eyebrow">Our clients</span><h2>Organisations we’ve worked with</h2><p class="intro">Schools, local authorities and charities.</p></div>
- <ul class="accred-list" id="clientList"></ul>
+ <div id="clientsBlock" hidden><div class="head"><span class="eyebrow">Our clients</span><h2>Organisations we’ve worked with</h2></div>
+ <ul class="accred-list" id="clientList"></ul></div>
  <div class="head accred-sub"><span class="eyebrow">Accreditations and memberships</span><h3 id="accH">Working to recognised industry standards</h3></div>
  <ul class="accred-list" id="accList"></ul>
 </div></section>
 
-<section class="soft"><div class="wrap split" style="align-items:center">
- <div><span class="eyebrow">About 3Lance</span><h2>People. Purpose. Possibilities.</h2><p class="intro">Three dots. One connection. Endless possibilities. We believe even the smallest connection can make a meaningful difference: a new career, the right person for a team, the support a child deserves.</p><a class="tlink" href="#about">Read our story →</a></div>
- <div><div class="dotrow" aria-hidden="true"><i style="--c:#E83838"></i><b></b><i style="--c:#E86810"></i><b></b><i style="--c:#10B0AC"></i></div><div class="dotlabels"><span>People</span><span>Purpose</span><span>Possibilities</span></div></div>
-</div></section>
-<section><div class="wrap panels">
- <div class="panel"><img src="img/alphabet-book.webp" alt="A teacher helping a girl with an alphabet activity book" width="933" height="1400" loading="lazy" decoding="async"><div><h3>Looking for staff?</h3><p>Tell us who you need. We’ll find checked, well-matched staff for your school.</p><a class="btn light" href="#" data-form="staff">Request Staff</a></div></div>
- <div class="panel"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book in a school library" width="935" height="1400" loading="lazy" decoding="async"><div><h3>Looking for work?</h3><p>Teaching, support and SEND roles in schools and nurseries, with a consultant to guide you.</p><a class="btn light" href="#jobs">Find a Job</a></div></div>
+<section class="vband"><video class="lv" muted loop playsinline preload="metadata" poster="vid/blocks.jpg" aria-hidden="true"><source src="vid/blocks.mp4" type="video/mp4"></video><div class="wrap">
+ <span class="eyebrow">Recruitment you can rely on</span>
+ <p class="vq">Placing the right people in the right roles.</p>
+ <div class="cta"><a class="btn light" href="#" data-form="staff">Request Staff</a><a class="btn ghost" href="#about">About 3Lance</a></div>
 </div></section>
 
-<section class="soft"><div class="wrap register">
- <div><span class="eyebrow">Quick CV drop-off</span><h2>Leave your details and we’ll be in touch</h2><p>No account needed. We’ll contact you about suitable roles.</p></div>
- <form id="qf"><input name="name" placeholder="Full name" aria-label="Full name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required><button class="btn" type="submit">Drop off CV</button></form>
+
+<section><div class="wrap panels">
+ <div class="panel"><img src="img/alphabet-book.webp" alt="A teacher helping a girl with an alphabet activity book" width="933" height="1400" loading="lazy" decoding="async"><div><h3>Looking for the right recruitment partner?</h3><p>Whether you need experienced professionals or are looking for your next opportunity, 3Lance is here to help.</p><a class="btn light" href="#" data-form="staff">Request Staff</a></div></div>
+ <div class="panel"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book in a school library" width="935" height="1400" loading="lazy" decoding="async"><div><h3>Looking for your next role?</h3><p>Teaching, support and SEND roles in schools and nurseries, with a consultant to guide you.</p><a class="btn light" href="#" data-form="reg">Register as a Candidate</a></div></div>
+</div></section>
+</div>
+
+<div class="page" data-p="safeguarding" data-t="Safeguarding and Compliance">
+<section class="page-head"><div class="wrap split">
+ <div><span class="eyebrow">Safeguarding and compliance</span><h2>Safeguarding and compliance</h2>
+ <p class="intro">Safeguarding is at the heart of how we recruit. We complete checks in accordance with the requirements that apply to each role.</p>
+ <p>For roles in schools we follow the Department for Education’s <i>Keeping children safe in education</i> guidance. Health and social care roles follow the relevant sector standards, such as NHS Employment Check Standards.</p>
+ <div class="cta" style="margin-top:24px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#contact">Ask about our process</a></div></div>
+ <figure class="photo"><img src="img/alphabet-worksheet.webp" alt="A pupil working on an alphabet worksheet with support" width="1400" height="933" loading="lazy" decoding="async"></figure>
+</div></section>
+<section><div class="wrap">
+ <div class="grid g2">
+  <div class="card"><h3>Recruitment and vetting</h3><p>Every candidate completes a registration process and an interview with our team, in person or by video. We assess their experience, skills and suitability for the settings they want to work in.</p></div>
+  <div class="card"><h3>DBS checks</h3><p>For roles that involve regulated activity with children or adults, we require an enhanced DBS check with the relevant barred list check. Where a candidate is on the DBS Update Service, we carry out a status check with their consent.</p></div>
+  <div class="card"><h3>Right to work</h3><p>We check every candidate’s right to work in the UK before they start, using original documents or the Home Office online service, in line with Home Office guidance.</p></div>
+  <div class="card"><h3>References and employment history</h3><p>We review full employment history, explore any gaps and take references, including from the most recent employer where possible.</p></div>
+  <div class="card"><h3>Qualifications</h3><p>We verify qualifications required for the role, such as Qualified Teacher Status for teachers or early years qualifications for nursery staff. Teacher prohibition checks are completed for teaching roles.</p></div>
+  <div class="card"><h3>Safeguarding training</h3><p>We ask candidates for evidence of safeguarding training relevant to their role and expect it to be kept up to date.</p></div>
+  <div class="card"><h3>Overseas checks</h3><p>Where a candidate has lived or worked outside the UK, we carry out additional checks as required by the role and current guidance.</p></div>
+  <div class="card"><h3>Confirmation to clients</h3><p>Before a candidate starts, we confirm to the school or organisation in writing which checks have been completed.</p></div>
+ </div>
+ <p class="small" style="margin-top:24px">The checks we complete depend on the role and the legal requirements that apply to it. Not every check applies to every role.</p>
+</div></section>
+<section class="soft"><div class="wrap split" style="align-items:start">
+ <div><span class="eyebrow">Data protection</span><h2>Handling candidate information securely</h2>
+ <p>We are registered with the Information Commissioner’s Office (registration number ZB326532). CVs are submitted through a secure form and are not publicly accessible. Only authorised 3Lance staff can see candidate details, and we share them with a client only when we put a candidate forward for a role.</p>
+ <p style="margin-top:12px">We do not collect DBS certificates or identity documents through our website. These are collected separately and securely during registration.</p>
+ <a class="tlink" href="#privacy">Read our privacy notice →</a></div>
+ <div class="card"><h3>Raising a concern</h3><p>If you have a safeguarding concern about a member of 3Lance staff or a candidate we have placed, contact us straight away on <a href="tel:+447450644541">07450 644 541</a> or <a href="mailto:alia@3-lance.co.uk">alia@3-lance.co.uk</a>. If a child or adult is at immediate risk, call 999.</p></div>
 </div></section>
 </div>
 
@@ -504,12 +524,19 @@ a.acc:hover{border-color:var(--brand)}
   <div class="card"><h3>Health &amp; social care</h3><p>We also place support workers and nurses. <a href="#svc-healthcare">See roles</a></p></div>
  </div>
 </div></section>
+<section class="soft"><div class="wrap">
+ <div class="head"><span class="eyebrow">Registration</span><h2>How registration works</h2></div>
+ <ol class="process"><li><b>Register</b><span>Send your details and CV online.</span></li><li><b>Talk to us</b><span>A short call about your experience and the work you want.</span></li><li><b>Interview and checks</b><span>We guide you through the checks your role needs.</span></li><li><b>Get matched</b><span>We put you forward for suitable roles.</span></li><li><b>Ongoing support</b><span>We stay in touch while you work.</span></li></ol>
+ <div class="cta" style="margin-top:28px"><a class="btn" href="#" data-form="reg">Register now</a><a class="btn line" href="#" data-form="cv">Upload CV</a><a class="btn line" href="#privacy">Candidate privacy notice</a></div>
+</div></section>
 <section id="jobs"><div class="wrap">
  <div class="head"><span class="eyebrow">Vacancies</span><h2>Find a Job</h2><p class="intro">Search current vacancies, then press Apply on any role to send your details and CV to our team. <a href="#" data-form="alerts">Get job alerts by email</a>.</p></div>
  <form class="search" id="sf" role="search">
   <input id="q" type="search" placeholder="Keyword, e.g. support worker" aria-label="Keyword">
   <select id="loc" aria-label="Location"><option value="">All locations</option></select>
-  <select id="typ" aria-label="Job type"><option value="">All job types</option></select>
+  <select id="cat" aria-label="Job category"><option value="">All categories</option></select>
+  <select id="typ" aria-label="Temporary or permanent"><option value="">Temporary or permanent</option></select>
+  <select id="hrs" aria-label="Full-time or part-time"><option value="">Full-time or part-time</option></select>
   <button class="btn" type="submit">Search</button><button class="btn line" type="button" id="clearSearch">Clear</button>
  </form>
  <p class="banner" id="sampleBanner">Preview only: the vacancies below are example listings. Replace them with real vacancies before launch.</p>
@@ -532,7 +559,7 @@ a.acc:hover{border-color:var(--brand)}
 <section id="clients" class="page-head"><div class="wrap split">
  <div>
   <span class="eyebrow">For headteachers, school business managers and owners</span>
-  <h2>Recruitment that understands schools</h2>
+  <h2>Staffing solutions for schools and education providers</h2>
   <p class="intro">Reliable, fully checked staff, matched to your pupils.</p>
   <p>Whether you need cover tomorrow, a one-to-one for a pupil with an EHCP or a permanent teacher, you get one consultant who knows your school.</p>
   <div class="cta" style="margin-top:26px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="tel:+447450644541">Call 07450 644 541</a></div>
@@ -542,7 +569,7 @@ a.acc:hover{border-color:var(--brand)}
 <section><div class="wrap">
  <div class="head"><span class="eyebrow">Why use 3Lance</span><h2>What you get from us</h2></div>
  <div class="grid g3">
-  <div class="card"><h3>A fast response</h3><p>We reply the same working day and move quickly to fill your role.</p></div>
+  <div class="card"><h3>Responsive support</h3><p>We respond quickly and keep you updated at every stage.</p></div>
   <div class="card"><h3>Fully checked staff</h3><p>Every candidate completes our compliance process before day one.</p></div>
   <div class="card"><h3>Matched to your pupils</h3><p>We learn about your school and your pupils’ needs first.</p></div>
   <div class="card"><h3>SEND know-how</h3><p>Staff who understand EHCPs, one-to-one support and inclusion.</p></div>
@@ -567,28 +594,21 @@ a.acc:hover{border-color:var(--brand)}
  </div>
  <div class="cta" style="margin-top:28px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#contact">Contact 3Lance</a></div>
 </div></section>
+<section class="soft"><div class="wrap split" style="align-items:center">
+ <div><span class="eyebrow">Client enquiries</span><h2>Tell us what you need</h2><p class="intro">Send a staff request and we’ll come back to you to confirm the details.</p>
+ <div class="ci" style="margin-top:20px"><div><b>Phone</b><a href="tel:+447450644541">07450 644 541</a></div><div><b>Email</b><a href="mailto:alia@3-lance.co.uk">alia@3-lance.co.uk</a></div></div></div>
+ <div class="cta"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#safeguarding">Compliance overview</a></div>
+</div></section>
 </div>
 
 <!-- ================= SERVICES ================= -->
 <div class="page" data-p="services" data-t="Services">
-<section id="services" class="page-head"><div class="wrap"><div class="head" style="margin-bottom:0"><span class="eyebrow">Services</span><h2>Services and sectors</h2><p class="intro">Education recruitment is our focus, with SEND as our specialism. We also supply health and social care staff.</p></div></div></section>
+<section id="services" class="page-head"><div class="wrap"><div class="head" style="margin-bottom:0"><span class="eyebrow">Services</span><h2>Services and sectors</h2><p class="intro">Specialist recruitment for education and SEND, on a temporary or permanent basis.</p></div></div></section>
 <section><div class="wrap">
- <div class="grid g2">
-  <a class="card pic" href="#svc-education"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book" width="935" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Education &amp; SEND</h3><p>Teachers, TAs, LSAs and SEND staff for mainstream, special and alternative provision.</p><span class="tlink">View service →</span></div></a>
-  <a class="card pic" href="#svc-early-years"><img src="img/story-time.webp" alt="A practitioner reading to young children" width="935" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Nursery &amp; early years</h3><p>Nursery practitioners, early years educators and playworkers.</p><span class="tlink">View service →</span></div></a>
- </div>
- <div class="grid g2" style="margin-top:clamp(20px,3vw,32px)">
-  <div class="card"><h3>How we can help</h3><ul class="tags"><li>Day-to-day supply</li><li>Long-term and fixed-term</li><li>Permanent recruitment</li><li>One-to-one SEND support</li></ul></div>
-  <div class="card"><h3>Settings we support</h3><ul class="chips"><li><a href="#svc-education">Primary schools</a></li><li><a href="#svc-education">Secondary schools</a></li><li><a href="#svc-education">Academies and trusts</a></li><li><a href="#svc-education">Independent schools</a></li><li><a href="#svc-education">Special schools</a></li><li><a href="#svc-education">Alternative provision</a></li><li><a href="#svc-early-years">Nurseries</a></li></ul></div>
- </div>
- <div class="head" style="margin:44px 0 20px"><span class="eyebrow">Also from 3Lance</span><h3>Health and social care</h3></div>
- <div class="grid g2">
-  <a class="card" href="#svc-healthcare"><h3>Healthcare</h3><p>Ward-based, community and mental health staff.</p><span class="tlink">View service →</span></a>
-  <a class="card" href="#svc-social-care"><h3>Social care</h3><p>Support workers for care homes and registered homes.</p><span class="tlink">View service →</span></a>
- </div>
+ <div class="grid g3"><a class="card pic" href="#svc-send"><img src="img/counting-fingers.webp" alt="A teacher counting on her fingers with a young boy" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>SEND Recruitment</h3><p>Specialist staff for special schools, SEN units and one-to-one support.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-education"><img src="img/library-reading.webp" alt="A teacher helping a boy with a book in a school library" width="935" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Education Recruitment</h3><p>Teachers and support staff from early years to secondary.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-education"><img src="img/beads-craft.webp" alt="A teaching assistant and a girl doing a bead craft" width="933" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Mainstream Schools</h3><p>Primary, secondary, academies and independent schools.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-early-years"><img src="img/painting-laughing.webp" alt="A nursery practitioner and a laughing child painting at a table" width="1400" height="933" loading="lazy" decoding="async"><div class="body"><h3>Early Years and Nurseries</h3><p>Nursery practitioners, early years educators and playworkers.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-temporary"><img src="img/homework-help.webp" alt="A teaching assistant helping a pupil with his exercise book" width="933" height="1400" loading="lazy" decoding="async"><div class="body"><h3>Temporary Staffing</h3><p>Day-to-day supply and long-term cover when you need it.</p><span class="tlink">Learn more →</span></div></a><a class="card pic" href="#svc-permanent"><img src="img/interview.webp" alt="A recruiter smiling during an interview with a candidate" width="1400" height="788" loading="lazy" decoding="async"><div class="body"><h3>Permanent Recruitment</h3><p>Finding and shortlisting the right people for permanent posts.</p><span class="tlink">Learn more →</span></div></a></div>
+ <p class="small" style="margin-top:28px">We also supply staff to <a href="#svc-healthcare">healthcare</a> and <a href="#svc-social-care">social care</a> settings.</p>
 </div></section>
 </div>
-
 
 <!-- ================= SERVICE: education ================= -->
 <div class="page" data-p="svc-education" data-t="Education &amp; SEND recruitment">
@@ -609,6 +629,55 @@ a.acc:hover{border-color:var(--brand)}
  <div class="card"><h3>For candidates: what you’ll usually need</h3><ul class="ticks one" style="margin-top:16px"><li><span>An enhanced DBS check with the children’s barred list, or willingness to apply for one</span></li><li><span>The right to work in the UK</span></li><li><span>Experience with children or young people, ideally including special educational needs such as autism, ADHD, SEMH or speech and language needs</span></li><li><span>Two professional references</span></li></ul><div class="cta" style="margin-top:20px"><a class="btn sm" href="#" data-form="reg">Register with 3Lance</a></div></div>
 </div></section>
 <section class="soft" style="padding-block:44px"><div class="wrap"><h3>Other services</h3><div class="others"><a class="btn line sm" href="#svc-early-years">Nursery &amp; early years</a><a class="btn line sm" href="#svc-healthcare">Healthcare</a><a class="btn line sm" href="#svc-social-care">Social care</a><a class="btn line sm" href="#services">All services</a></div></div></section>
+</div>
+
+<div class="page" data-p="svc-send" data-t="SEND recruitment">
+<section class="page-head"><div class="wrap split">
+ <div>
+  <span class="crumb"><a href="#services">Our Services</a><span aria-hidden="true">/</span><span>SEND</span></span>
+  <h2>SEND recruitment</h2>
+  <p class="intro">Specialist staff for special schools, SEN units, resource bases, alternative provision and mainstream inclusion teams.</p>
+  <p>SEND is where 3Lance began. We look for patience, consistency and the right experience as well as qualifications.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#jobs">See vacancies</a></div>
+ </div>
+ <figure class="photo"><img src="img/counting-fingers.webp" alt="A teacher counting on her fingers with a young boy" width="1400" height="933" loading="lazy" decoding="async"></figure>
+</div></section>
+<section><div class="wrap svc-cols">
+<div class="card"><h3>Roles we recruit for</h3><ul class="chips"><li>SEND teachers</li><li>SENCOs</li><li>SEN teaching assistants</li><li>Learning support assistants</li><li>One-to-one support</li><li>Behaviour and pastoral support</li><li>Playworkers for inclusive schemes</li></ul></div><div class="card"><h3>Typical client needs</h3><ul class="ticks one" style="margin-top:16px"><li><span>One-to-one support for a pupil with an EHCP</span></li><li><span>Staff experienced with autism, ADHD, SEMH or complex needs</span></li><li><span>Cover for absence in a special school or SEN unit</span></li><li><span>Inclusion support in mainstream classrooms</span></li></ul></div><div class="card"><h3>How to engage 3Lance</h3><ul class="ticks one" style="margin-top:16px"><li><span>Press <b>Request Staff</b> or call 07450 644 541</span></li><li><span>Tell us the role, setting, start date and any specific needs</span></li><li><span>We confirm the details and agree terms with you before anyone starts</span></li></ul></div>
+</div></section>
+<section class="soft" style="padding-block:44px"><div class="wrap"><h3>Other services</h3><div class="others"><a class="btn line sm" href="#svc-education">Education</a><a class="btn line sm" href="#svc-early-years">Early years</a><a class="btn line sm" href="#services">All services</a></div></div></section>
+</div>
+<div class="page" data-p="svc-temporary" data-t="Temporary staffing">
+<section class="page-head"><div class="wrap split">
+ <div>
+  <span class="crumb"><a href="#services">Our Services</a><span aria-hidden="true">/</span><span>Temporary staffing</span></span>
+  <h2>Temporary staffing</h2>
+  <p class="intro">Day-to-day supply, short-term and long-term cover for schools, nurseries and education providers.</p>
+  <p>When a member of staff is absent or demand rises, we help you keep classrooms covered with suitable, checked people.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#jobs">See vacancies</a></div>
+ </div>
+ <figure class="photo"><img src="img/homework-help.webp" alt="A teaching assistant helping a pupil with his exercise book" width="933" height="1400" loading="lazy" decoding="async"></figure>
+</div></section>
+<section><div class="wrap svc-cols">
+<div class="card"><h3>Roles we supply</h3><ul class="chips"><li>Supply teachers</li><li>Cover supervisors</li><li>Teaching assistants</li><li>Learning support assistants</li><li>SEND support staff</li><li>Nursery practitioners</li></ul></div><div class="card"><h3>Typical client needs</h3><ul class="ticks one" style="margin-top:16px"><li><span>Short-notice cover for sickness or training days</span></li><li><span>Term-long cover for maternity or long-term absence</span></li><li><span>Extra support for a pupil or class</span></li><li><span>Seasonal or holiday club staffing</span></li></ul></div><div class="card"><h3>How to engage 3Lance</h3><ul class="ticks one" style="margin-top:16px"><li><span>Press <b>Request Staff</b> or call 07450 644 541</span></li><li><span>Tell us the role, setting, start date and any specific needs</span></li><li><span>We confirm the details and agree terms with you before anyone starts</span></li></ul></div>
+</div></section>
+<section class="soft" style="padding-block:44px"><div class="wrap"><h3>Other services</h3><div class="others"><a class="btn line sm" href="#svc-permanent">Permanent recruitment</a><a class="btn line sm" href="#svc-send">SEND</a><a class="btn line sm" href="#services">All services</a></div></div></section>
+</div>
+<div class="page" data-p="svc-permanent" data-t="Permanent recruitment">
+<section class="page-head"><div class="wrap split">
+ <div>
+  <span class="crumb"><a href="#services">Our Services</a><span aria-hidden="true">/</span><span>Permanent recruitment</span></span>
+  <h2>Permanent recruitment</h2>
+  <p class="intro">We find, screen and shortlist candidates for permanent roles in schools, nurseries and education providers.</p>
+  <p>You get a shortlist of people who suit your setting, so you spend less time on recruitment and more on your pupils.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn" href="#" data-form="staff">Request Staff</a><a class="btn line" href="#jobs">See vacancies</a></div>
+ </div>
+ <figure class="photo"><img src="img/interview.webp" alt="A recruiter smiling during an interview with a candidate" width="1400" height="788" loading="lazy" decoding="async"></figure>
+</div></section>
+<section><div class="wrap svc-cols">
+<div class="card"><h3>Roles we recruit for</h3><ul class="chips"><li>Teachers</li><li>SEND teachers and SENCOs</li><li>Teaching assistants and HLTAs</li><li>Learning support assistants</li><li>Nursery practitioners and room leaders</li><li>Pastoral and support staff</li></ul></div><div class="card"><h3>Our approach</h3><ul class="ticks one" style="margin-top:16px"><li><span>We agree the role profile with you</span></li><li><span>We search our network and advertise where needed</span></li><li><span>We interview and check candidates</span></li><li><span>You meet a shortlist and choose</span></li><li><span>We follow up after they start</span></li></ul></div><div class="card"><h3>How to engage 3Lance</h3><ul class="ticks one" style="margin-top:16px"><li><span>Press <b>Request Staff</b> or call 07450 644 541</span></li><li><span>Tell us the role, setting, start date and any specific needs</span></li><li><span>We confirm the details and agree terms with you before anyone starts</span></li></ul></div>
+</div></section>
+<section class="soft" style="padding-block:44px"><div class="wrap"><h3>Other services</h3><div class="others"><a class="btn line sm" href="#svc-temporary">Temporary staffing</a><a class="btn line sm" href="#svc-education">Education</a><a class="btn line sm" href="#services">All services</a></div></div></section>
 </div>
 
 <!-- ================= SERVICE: early-years ================= -->
@@ -749,7 +818,7 @@ a.acc:hover{border-color:var(--brand)}
  <figure class="photo"><img src="img/painted-hands.webp" alt="A laughing child showing paint-covered hands beside a nursery practitioner" width="1400" height="933" loading="lazy" decoding="async"></figure>
 </div></section>
 <section><div class="wrap">
- <div class="pick" style="margin-top:0"><button data-form="reg">I’m a candidate<small>Register and send your CV</small></button><button data-form="staff">I’m an organisation<small>Request staff</small></button><a href="mailto:alia@3-lance.co.uk">Something else<small>Email our team</small></a></div>
+ <div class="pick" style="margin-top:0"><button data-form="reg">I’m a candidate<small>Register and send your CV</small></button><button data-form="staff">I’m an organisation<small>Request staff</small></button><button data-form="contact">Something else<small>Send us a message</small></button></div>
  <div class="ci">
   <div><b>Business</b><span>3Lance Recruitment Solutions</span></div>
   <div><b>Phone</b><a href="tel:+447450644541">07450 644 541</a></div>
@@ -767,11 +836,11 @@ a.acc:hover{border-color:var(--brand)}
  <i class="stripe" aria-hidden="true"></i>
  <div class="wrap fgrid">
   <div><a class="logo" href="#home" aria-label="3Lance home"><img src="img/logo.png" alt="3Lance Recruitment Solutions" width="481" height="163" loading="lazy"></a><p style="color:#fff;font-weight:800;margin-top:18px">People. Purpose. Possibilities.</p><p style="margin-top:8px">Education recruitment for schools, academies and nurseries, specialising in SEND. Member of the Recruitment &amp; Employment Confederation.</p></div>
-  <div><h4>Clients</h4><ul><li><a href="#" data-form="staff">Request Staff</a></li><li><a href="#services">Services</a></li><li><a href="#about">About us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#guides">Guides</a></li><li><a href="#guide-agency">Free guide for schools</a></li></ul></div>
-  <div><h4>Candidates</h4><ul><li><a href="#jobs">Find a Job</a></li><li><a href="#" data-form="reg">Register</a></li><li><a href="#" data-form="cv">Upload CV</a></li><li><a href="#" data-form="refer">Refer a friend</a></li><li><a href="#" data-form="alerts">Job alerts</a></li><li><a href="#guide-supply">Starting supply work</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="tel:+447450644541">07450 644 541</a></li><li><a href="mailto:alia@3-lance.co.uk">alia@3-lance.co.uk</a></li><li><a href="https://wa.me/447450644541" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+  <div><h4>Employers</h4><ul><li><a href="#" data-form="staff">Request Staff</a></li><li><a href="#clients">Client information</a></li><li><a href="#services">Our services</a></li><li><a href="#safeguarding">Safeguarding and compliance</a></li><li><a href="#guide-agency">Free guide for schools</a></li></ul></div>
+  <div><h4>Candidates</h4><ul><li><a href="#candidates">Candidate information</a></li><li><a href="#jobs">Find a Job</a></li><li><a href="#" data-form="reg">Register</a></li><li><a href="#" data-form="cv">Upload CV</a></li><li><a href="#" data-form="refer">Refer a friend</a></li><li><a href="#" data-form="alerts">Job alerts</a></li><li><a href="#guide-supply">Starting supply work</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact us</a></li><li><a href="tel:+447450644541">07450 644 541</a></li><li><a href="mailto:alia@3-lance.co.uk">alia@3-lance.co.uk</a></li><li><a href="https://wa.me/447450644541" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
  </div>
- <div class="wrap fbase"><span>© 3Lance Recruitment Solutions<span id="coLine"></span></span><div class="flinks"><a href="#privacy">Privacy Policy</a><a href="#cookies">Cookie Policy</a><a href="#terms">Terms and Conditions</a></div></div>
+ <div class="wrap fbase"><span>© 3Lance Recruitment Solutions<span id="coLine"></span></span><div class="flinks"><a href="#privacy">Privacy Policy</a><a href="#cookies">Cookie Policy</a><a href="#terms">Website Terms and Conditions</a><a href="#safeguarding">Safeguarding</a></div></div>
 </footer>
 
 <a class="btn floatcv" href="#" data-form="cv">Upload CV</a>
@@ -783,7 +852,7 @@ a.acc:hover{border-color:var(--brand)}
 const EMAIL="alia@3-lance.co.uk";
 /* ===== TALLY LINKS: paste each Tally form link between the quotes. While empty, the form opens an email instead. ===== */
 const SHEET_CSV="https://docs.google.com/spreadsheets/d/1liRj1ANVi7_0-G6bNh4EOWHgfqqmWt7y7A2qqF2bdRA/gviz/tq?tqx=out:csv&headers=1";/* paste your Google Sheet "Publish to web" CSV link here */
-const TALLY={apply:"https://tally.so/r/4axgjA",reg:"https://tally.so/r/4axgjA",staff:"https://tally.so/r/o9M4OO",review:"https://tally.so/r/zEDaoE?Show=Check&Source=Website",refer:"https://tally.so/r/5X1yDb",alerts:"https://tally.so/r/dbx51N",careers:"",cv:"https://tally.so/r/4axgjA"};
+const TALLY={apply:"https://tally.so/r/4axgjA",reg:"https://tally.so/r/4axgjA",staff:"https://tally.so/r/o9M4OO",review:"https://tally.so/r/zEDaoE?Show=Check&Source=Website",contact:"https://tally.so/r/Gez6MO",refer:"https://tally.so/r/5X1yDb",alerts:"https://tally.so/r/dbx51N",careers:"",cv:"https://tally.so/r/4axgjA"};
 /* ===== VACANCIES: status "Open" shows; anything else hides. Set sample:false on real jobs. ===== */
 let JOBS=[];
 /* ===== REVIEWS: add approved reviews here. type is "Client" or "Candidate", rating 1-5. ===== */
@@ -803,9 +872,9 @@ const FAQS=[
  ["How do I apply for a vacancy?","Open Find a Job, choose a vacancy and press Apply. You can attach your CV in the application form."],
  ["Which documents will I need?","To register, just your details and CV. Before you start a role we will ask for photo ID, proof of your right to work in the UK, an enhanced DBS check (we can help you apply), two references and your qualifications or training certificates."],
  ["Do you only recruit in the UK?","Yes. We recruit for roles in the UK."],
- ["How can schools request staff?","Press Request Staff and tell us who you need, or call 07450 644 541. We reply the same working day."],
+ ["How can schools request staff?","Press Request Staff and tell us who you need, or call 07450 644 541. We will get back to you to confirm your requirements."],
  ["Do you supply mainstream schools as well as SEND?","Yes. We recruit for primary and secondary schools, academies, independent schools, special schools, alternative provision and nurseries."],
- ["What checks do your staff have?","Every candidate has an interview, identity and right to work checks, an enhanced DBS with the children’s barred list, two references, and qualification and employment history checks. Teachers also have prohibition checks. We confirm in writing that checks are complete before day one."],
+ ["What checks do your staff have?","Every candidate is interviewed. Depending on the role, checks include identity and right to work, an enhanced DBS with the relevant barred list, references and employment history, qualifications and, for teachers, prohibition checks. We confirm in writing which checks are complete before a candidate starts."],
  ["Can we meet candidates before they start?","Yes. For long-term and permanent roles you can review profiles and meet candidates before you decide."],
  ["How do your fees work?","We agree rates with you up front, before any placement starts, with no hidden charges. Call us for a quote."],
  ["Who can see my CV and details?","Only our admin and HR team can see your CV and details. We share them with a school or employer only when we put you forward for a role. See our Privacy Policy."]
@@ -836,29 +905,29 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let open=JOBS.filter(j=>j.status==="Open");
 /* jobs list */
 function fillSel(){$("#sampleBanner").hidden=!open.some(j=>j.sample);
-[["loc","location"],["typ","type"]].forEach(([id,k])=>{const s=$("#"+id),first=s.options[0];s.innerHTML="";s.add(first);[...new Set(open.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>s.add(new Option(v,v)))})}
+[["loc","location"],["cat","sector"],["typ","type"],["hrs","hours"]].forEach(([id,k])=>{const s=$("#"+id),first=s.options[0];s.innerHTML="";s.add(first);const v=[...new Set(open.map(j=>j[k]).filter(Boolean))].sort();v.forEach(x=>s.add(new Option(x,x)));s.hidden=(id==="cat"||id==="hrs")&&!v.length})}
 fillSel();
 function csv(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);r.push(row);row=[];f=""}else if(c!=="\r")f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
 async function loadSheet(){
  if(!SHEET_CSV)return;
  try{const res=await fetch(SHEET_CSV);if(!res.ok)throw 0;const rows=csv(await res.text());const h=rows.shift().map(x=>x.trim().toLowerCase());const g=(r,n)=>(r[h.indexOf(n)]||"").trim();
   const ls=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);
-  JOBS=rows.filter(r=>g(r,"job id")).map(r=>({id:g(r,"job id"),title:g(r,"job title"),location:g(r,"location"),type:g(r,"job type"),sector:g(r,"sector"),rate:g(r,"salary/rate"),desc:g(r,"short description")||g(r,"full description"),full:g(r,"full description"),resp:ls(g(r,"responsibilities")),req:ls(g(r,"requirements")),benefits:ls(g(r,"benefits")),closing:g(r,"closing date"),status:g(r,"status"),form:g(r,"apply form"),sample:false}));
+  JOBS=rows.filter(r=>g(r,"job id")).map(r=>({id:g(r,"job id"),title:g(r,"job title"),location:g(r,"location"),type:g(r,"job type"),sector:g(r,"sector"),rate:g(r,"salary/rate"),desc:g(r,"short description")||g(r,"full description"),full:g(r,"full description"),resp:ls(g(r,"responsibilities")),req:ls(g(r,"requirements")),benefits:ls(g(r,"benefits")),closing:g(r,"closing date"),hours:g(r,"hours"),status:g(r,"status"),form:g(r,"apply form"),sample:false}));
   open=JOBS.filter(j=>j.status.toLowerCase()==="open");fillSel();render();go()
  }catch(e){$("#count").textContent="We could not load vacancies right now. Please try again later or register with us."}
 }
 function render(){
- const q=$("#q").value.trim().toLowerCase(),l=$("#loc").value,t=$("#typ").value;
- const r=open.filter(j=>(!l||j.location===l)&&(!t||j.type===t)&&(!q||[j.title,j.location,j.type,j.sector,j.desc].join(" ").toLowerCase().includes(q)));
+ const q=$("#q").value.trim().toLowerCase(),l=$("#loc").value,t=$("#typ").value,c=$("#cat").value,hr=$("#hrs").value;
+ const r=open.filter(j=>(!l||j.location===l)&&(!t||j.type===t)&&(!c||j.sector===c)&&(!hr||j.hours===hr)&&(!q||[j.title,j.location,j.type,j.sector,j.desc].join(" ").toLowerCase().includes(q)));
  $("#count").textContent=open.length?r.length+(r.length===1?" vacancy found":" vacancies found"):"";
- if(!r.length){$("#list").innerHTML=`<div class="empty"><h3>${open.length?"No vacancies match your search":"No vacancies at the moment"}</h3><p>Register with us and we will contact you about suitable future opportunities.</p><div class="cta" style="justify-content:center"><a class="btn" href="#" data-form="reg">Register as a Candidate</a><a class="btn line" href="#" data-form="alerts">Get job alerts</a></div></div>`;return}
+ if(!r.length){$("#list").innerHTML=`<div class="empty"><h3>${open.length?"No vacancies match your search":"No current vacancies"}</h3><p>${open.length?"Try clearing your filters, or register with us to hear about future opportunities.":"No current vacancies are listed at the moment. Please register your interest or submit your CV to hear about future opportunities."}</p><div class="cta" style="justify-content:center"><a class="btn" href="#" data-form="reg">Register as a Candidate</a><a class="btn line" href="#" data-form="alerts">Get job alerts</a></div></div>`;return}
  $("#list").innerHTML=r.map(j=>`<article class="job"><div><h3><a href="#job/${esc(j.id)}" style="text-decoration:none">${esc(j.title)}</a></h3><div class="meta"><span>📍 ${esc(j.location)}</span><span>${esc(j.type)}</span><span>${esc(j.sector)}</span>${j.rate?`<span>${esc(j.rate)}</span>`:""}${j.closing?`<span>Closes ${esc(j.closing)}</span>`:""}</div><p>${esc(j.desc)}</p></div>
  <div class="acts"><a class="btn line" style="color:var(--ink)" href="#job/${esc(j.id)}">Details</a><button class="btn" data-apply="${esc(j.id)}">Apply</button></div></article>`).join("");
  homeJobs();
 }
 function homeJobs(){const hj=$("#homeJobs");if(!hj)return;const top=open.filter(j=>!j.sample).slice(0,3);hj.hidden=!top.length;$("#homeList").innerHTML=top.map(j=>`<article class="job"><div><h3><a href="#job/${esc(j.id)}" style="text-decoration:none">${esc(j.title)}</a></h3><div class="meta"><span>📍 ${esc(j.location)}</span><span>${esc(j.type)}</span>${j.rate?`<span>${esc(j.rate)}</span>`:""}</div></div><div class="acts"><button class="btn" data-apply="${esc(j.id)}">Apply</button></div></article>`).join("")}
 $("#sf").addEventListener("submit",e=>{e.preventDefault();render()});
-$("#clearSearch").onclick=()=>{$("#q").value="";$("#loc").value="";$("#typ").value="";render();$("#q").focus()};
+$("#clearSearch").onclick=()=>{$("#q").value="";$("#loc").value="";$("#typ").value="";$("#cat").value="";$("#hrs").value="";render();$("#q").focus()};
 render();
 function renderJob(id){
  const j=open.find(x=>x.id===id),el=$("#jobdetail");
@@ -886,6 +955,7 @@ const FORMS={
  staff:()=>({t:"Request staff",s:"Tell us what you need. We will contact you to confirm the requirements.",subj:"Staffing enquiry",fields:[["Organisation name","org",1],["Organisation type","orgtype",0,0,["Primary school","Secondary school","Academy or trust","Independent school","Special school","Alternative provision","Nursery or early years setting","Local authority","Health or social care provider","Other"]],["Contact name","name",1,"name"],["Job title","jt",0],["Email","email",1,"email","email"],["Phone","phone",1,"tel","tel"],["Location","loc",0],["Organisation website","web",0],["Type of staff required","staff",1],["Number of staff","num",0],["Contract type","ct",0,0,["Temporary","Fixed-term","Permanent"]],["Expected start date","start",0],["Additional information","msg",0,0,"area"]]}),
  review:()=>({t:"Leave a review",s:"Tell us about your experience with 3Lance.",subj:"Review for 3Lance",fields:[["Your name","name",1,"name"],["Organisation or role","role",0],["You are a","who",0,0,["Client","Candidate"]],["Rating","rating",1,0,["5 stars","4 stars","3 stars","2 stars","1 star"]],["Your review","msg",1,0,"area"]],chk:"I agree that 3Lance may publish my review and name on its website."}),
  refer:()=>({t:"Refer a friend",s:"Know someone looking for health, social care or education work?",subj:"Refer a friend",fields:[["Your name","name",1,"name"],["Your email","email",1,"email","email"],["Friend’s name","fname",1],["Friend’s email or phone","fcontact",1],["Message (optional)","msg",0,0,"area"]],chk:"My friend has agreed that I can share their contact details with 3Lance."}),
+ contact:()=>({t:"Contact 3Lance",s:"Send us a message and we will reply as soon as we can.",subj:"Website enquiry",fields:[["Full name","name",1,"name"],["Email","email",1,"email","email"],["Message","msg",1]],chk:PRIV}),
  alerts:()=>({t:"Job alerts",s:"Tell us what you are looking for and we will email you matching jobs.",subj:"Job alerts sign-up",fields:[["Full name","name",1,"name"],["Email","email",1,"email","email"],["Roles you are interested in","roles",0],["Area or postcode","loc",0]],chk:PRIV}),
  cv:()=>({t:"Upload your CV",s:"Leave your details and we will be in touch.",subj:"CV drop-off",fields:[["Full name","name",1,"name"],["Email","email",1,"email","email"],["Phone","phone",0,"tel","tel"]],cv:1,chk:PRIV}),
  careers:()=>({t:"Work at 3Lance",s:"Send us your details and CV.",subj:"Careers enquiry",fields:[["Full name","name",1,"name"],["Email","email",1,"email","email"],["Phone","phone",0,"tel","tel"],["Role you are interested in","role",0],["Message (optional)","msg",0,0,"area"]],cv:1,chk:PRIV})
@@ -934,11 +1004,13 @@ document.addEventListener("click",e=>{
 });
 $("#menuBtn").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)};
 
-$("#qf").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);if(TALLY.cv){openForm("cv");return}show("cv");af.elements.name.value=d.get("name");af.elements.email.value=d.get("email")});
+$("#qf")&&$("#qf").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);if(TALLY.cv){openForm("cv");return}show("cv");af.elements.name.value=d.get("name");af.elements.email.value=d.get("email")});
 
 /* looping videos: play only while on screen, never with reduced motion */
 (()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)");const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm.matches)v.play().catch(()=>{});else v.pause()}),{threshold:.15});$$("video.lv").forEach(v=>{v.muted=true;io.observe(v)})})();
 /* ===== CLIENTS: organisations 3Lance has worked with. Add one line each. logo = image file in the img folder ("" shows initials). Check each organisation is happy to be named. ===== */
+/* Set SHOW_CLIENTS to true once each client below has agreed to be named on the website. */
+const SHOW_CLIENTS=false;
 const CLIENTS=[
  {name:"The Log Cabin Charity",type:"Charity, Ealing",logo:""},
  {name:"Ealing Council",type:"Local authority",logo:""},
@@ -949,12 +1021,12 @@ const COMPANY={registeredName:"3Lance Recruitment Solutions Ltd",companyNumber:"
 /* Preview only: shows clearly marked template testimonial cards while REVIEWS is empty. Keep false on the live site. */
 const SHOW_REVIEW_TEMPLATES=/*TPL*/false;
 const initials=n=>n.replace(/^The\s+/i,"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase();
-$("#clientList").innerHTML=CLIENTS.map(c=>`<li><div class="acc"><span class="mk">${c.logo?`<img src="img/${esc(c.logo)}" alt="">`:esc(initials(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc(c.type||"")}</small></span></div></li>`).join("");
+$("#clientsBlock")&&($("#clientsBlock").hidden=!SHOW_CLIENTS);$("#clientList").innerHTML=CLIENTS.map(c=>`<li><div class="acc"><span class="mk">${c.logo?`<img src="img/${esc(c.logo)}" alt="">`:esc(initials(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc(c.type||"")}</small></span></div></li>`).join("");
 if(COMPANY.registeredName||COMPANY.companyNumber){$("#coLine").textContent=" · "+[COMPANY.registeredName,COMPANY.companyNumber&&("Company number "+COMPANY.companyNumber),COMPANY.registeredOffice&&("Registered office: "+COMPANY.registeredOffice)].filter(Boolean).join(" · ")}
 function renderTesti(){const tpl=t=>`<div class="rev tpl"><span class="tpl-tag">Template · replace before launch</span><div class="st" aria-hidden="true">★★★★★</div><p>[${t==="Client"?"An approved quote from a client organisation, for example how quickly 3Lance filled a role or the quality of the staff supplied":"An approved quote from a candidate, for example how 3Lance supported them into a new role"}]</p><div class="who">[Name]<small>[${t==="Client"?"Job title, organisation":"Role, location"}]</small></div></div>`;
  const col=t=>{const r=REVIEWS.filter(x=>x.type===t);return r.length?r.slice(0,3).map(rc).join(""):(SHOW_REVIEW_TEMPLATES?tpl(t)+tpl(t):"")};
  const c=col("Client"),d=col("Candidate");$("#tClients").innerHTML=c;$("#tCands").innerHTML=d;
- $("#tClientsWrap").hidden=!c;$("#tCandsWrap").hidden=!d;$("#tInvite").hidden=!!(c||d);$(".testi").hidden=!(c||d)}
+ $("#tClientsWrap").hidden=!c;$("#tCandsWrap").hidden=!d;$("#tInvite").hidden=true;$(".testi").hidden=!(c||d);$("#testimonials").hidden=!(c||d)}
 renderTesti();
 (async()=>{let added=0;for(const u of [REVIEWS_CSV,REVIEWS_TALLY_CSV]){if(!u)continue;try{const res=await fetch(u);if(!res.ok)continue;const rows=csv(await res.text());const h=rows.shift().map(x=>x.trim().toLowerCase());
  const col=(...ks)=>{for(const k of ks){const i=h.findIndex(x=>x===k);if(i>=0)return i}for(const k of ks){const i=h.findIndex(x=>x.includes(k));if(i>=0)return i}return -1};
